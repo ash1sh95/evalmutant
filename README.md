@@ -1,6 +1,6 @@
-# EvalMutant
+[![EvalMutant: mutation testing for AI evaluations. A violet ASCII cube with a single displaced orange block.](docs/brand/evalmutant.png)](https://ash1sh95.github.io/evalmutant/)
 
-**Your AI passed the test. Would a wrong answer pass too?** EvalMutant makes one controlled change at a time and checks whether your scorer notices. No API key, model call or live tool execution in the built-in demos.
+**Would your tests catch a wrong answer?** EvalMutant changes one detail in a known-good AI response and checks whether your scorer notices. The built-in demos need no API key, model call or live tool execution.
 
 [**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
 
@@ -10,7 +10,19 @@ EvalMutant is free and open source. I do not earn money from this project. I off
 
 This is my commitment as the maintainer. It does not limit anyone else’s rights under the [MIT License](LICENSE), including commercial use and redistribution. See the [license notes](LICENSE-NOTES.md).
 
-![Switch between route-only and exact scorers on a synthetic refund](docs/refund.gif)
+## Right tool. Wrong refund.
+
+The assistant calls the right tool but refunds $125.01 instead of $125.00. Switch scorers in the [interactive demo](https://ash1sh95.github.io/evalmutant/) to see which checks catch the extra cent.
+
+![Three scorers catch 2, 4 and 9 of the same nine synthetic edits](docs/refund.gif)
+
+| Scoring rule | Edits caught | What the result tells you |
+| --- | ---: | --- |
+| Route only | 2/9 | The tool name is correct even when the amount is wrong. |
+| [Route + amount](scripts/build_demo.py) | 4/9 | The extra cent is caught, but the order ID can still be wrong. |
+| Exact JSON | 9/9 | Every edit is caught. This is useful for fixed schemas but can reject valid alternatives. |
+
+These counts measure sensitivity to the nine edits, not model accuracy.
 
 ## Quickstart
 
@@ -21,7 +33,7 @@ python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v
 evalmutant refund --compare exact --show --html refund.html
 ```
 
-Open `refund.html` locally. The simulated tool call is correct but the amount changes from $125.00 to $125.01. **Checking names catches 2 of 9 edits. Checking exact JSON catches 9.** Neither number measures model accuracy. Exact equality is an intentionally strict control for this fixed schema, not a general-purpose recommendation.
+Open `refund.html` locally to compare Route only with Exact JSON. The playground adds the custom Amount scorer as a third option.
 
 | What you have | Where to start |
 | --- | --- |

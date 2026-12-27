@@ -1,0 +1,12 @@
+<details id="install">
+  <summary>Run the same test locally</summary>
+  <p>Use Python 3.10 or newer in a fresh virtual environment. Install the GitHub release, run the synthetic example, then open refund.html in a browser.</p>
+  <pre id="commands">python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
+evalmutant refund --compare exact --show --html refund.html</pre>
+  <button id="copy-command">Copy commands</button>
+  <p>The command compares Route only with Exact JSON. For the Amount check, see the <a href="https://github.com/ash1sh95/evalmutant/blob/main/scripts/build_demo.py">Python example</a>. No model calls or live refunds.</p>
+</details>
+<footer>
+  <p>This replay measures sensitivity to edits, not model accuracy. A changed value may be acceptable. Review the contract before tightening a test.</p>
+  <a href="https://ash1sh95.github.io/">Ashish Arun</a> · <a href="https://github.com/ash1sh95/evalmutant/blob/main/LICENSE-NOTES.md">Free and non-monetized</a> · MIT License
+</footer>
