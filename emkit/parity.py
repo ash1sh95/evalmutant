@@ -10,6 +10,7 @@ from pathlib import Path
 from emkit import exact
 
 VERSION = "evalmutant.parity/1"
+POLICY = "strict-json/1"
 EXAMPLES = [
     {"id": "refund", "expected": {"amount": 1, "approved": False, "currency": "USD"}},
     {"id": "ticket", "expected": {"ticket": 9007199254740992, "priority": 0}},
@@ -282,6 +283,7 @@ def compare(suite, left, right, show=False, review=None):
     return {
         "format": VERSION,
         "suite": _identity(suite),
+        "policy": POLICY,
         "left": left["grader"],
         "right": right["grader"],
         "status": status,
@@ -301,7 +303,10 @@ def summary(report):
         "",
         " · ".join(f"{k}: {v}" for k, v in report["counts"].items()),
         "",
-        f"Candidate misses: {report['candidate_misses']}. Reviewed labels: {report['reviewed']}.",
+        (
+            f"Candidate misses: {report['candidate_misses']}. Policy: {report['policy']}. "
+            f"Reviewed labels: {report['reviewed']}."
+        ),
         "Shortest generated output per edit family and finding (not a global minimum):",
         "",
     ]
@@ -327,15 +332,35 @@ def render(report):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["demo", "prepare", "compare", "grade", "review"])
-    parser.add_argument("--review", type=Path)
-    parser.add_argument("--cases", type=Path)
-    parser.add_argument("--left", default="native")
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="Start here: evalmutant-parity demo --show --html parity.html"
+    )
+    parser.add_argument(
+        "action",
+        choices=["demo", "prepare", "compare", "grade", "review"],
+        help="demo: recorded replay; prepare: raw inputs; compare: check decisions; grade: emit votes; review: blank label file",
+    )
+    parser.add_argument("--review", type=Path, help="validated suite-specific JSON label overrides")
+    parser.add_argument(
+        "--cases", type=Path, help="approved JSON fixture array instead of three synthetic cases"
+    )
+    parser.add_argument(
+        "--left", default="native", help="baseline grader or grades file (default: native)"
+    )
     parser.add_argument("--right", help="strict, native, recorded, or a grade file")
-    parser.add_argument("--show", action="store_true")
-    parser.add_argument("--json", action="store_true")
-    parser.add_argument("--gate", action="store_true")
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="include response values and review reasons; use only with approved data",
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="write a machine-readable report to stdout"
+    )
+    parser.add_argument(
+        "--gate",
+        action="store_true",
+        help="exit 1 for BLOCK, 3 for REVIEW, 0 for CLEAR; invalid input exits 2",
+    )
     parser.add_argument("--html", type=Path, help="create a new standalone reviewer report")
     args = parser.parse_args(argv)
     if args.action == "compare" and not args.right:
@@ -369,12 +394,15 @@ def main(argv=None):
                 parser.error("grade accepts --left native or strict")
             print(encode(resolve(args.left)))
             return 0
+        review = read(args.review) if args.review else None
+        if args.review and review is None:
+            parser.error("review file must be a JSON object, not null")
         report = compare(
             suite,
             resolve(args.left),
             resolve(args.right or "recorded"),
             args.show,
-            read(args.review) if args.review else None,
+            review,
         )
         if args.html:
             with args.html.open("x", encoding="utf8") as handle:

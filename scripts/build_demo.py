@@ -5,7 +5,7 @@ from shutil import copy
 
 from identity import cube
 
-from emkit import exact, refund, route
+from emkit import exact, parity, refund, route
 from emkit.reports import render
 from evalmutant import audit
 
@@ -58,3 +58,26 @@ page = page.replace("(i?'Exact JSON':'Route only')", "labels[i]")
 page = page.replace("selected=i;", "selected=i;syncCube(reports[mode].results[i]);")
 page = page.replace("else{text('name','No matching", "else{syncCube(null);text('name','No matching")
 (out / "index.html").write_text(page, encoding="utf8")
+
+suite = parity.plan(parity.EXAMPLES)
+recorded = parity.decode(Path("emkit/promptfoo.json").read_text(encoding="utf8"))
+findings = parity.compare(
+    suite, parity.grade(suite, parity.native, "Python JSON equality"), recorded, show=True
+)
+assert findings["counts"] == {
+    "agree": 51,
+    "shared_miss": 18,
+    "recovery": 4,
+    "regression": 1,
+    "unresolved": 0,
+}
+viewer = parity.render(findings).replace(
+    "<!-- hosted-navigation -->",
+    """
+<p style="margin-top:22px;font-size:14px"><a href="../">← Refund demo</a> ·
+<a href="https://github.com/ash1sh95/evalmutant/blob/main/docs/parity.md">Reproduce this study</a> ·
+<a href="https://github.com/ash1sh95/evalmutant/releases/tag/v1.1.0">Get v1.1</a></p>
+<p>Three synthetic cases, 74 checks. Both graders accepted the originals. In the ticket example, two adjacent numbers become indistinguishable in JavaScript. Both graders rejected the change when we used string IDs.</p>""",
+)
+(out / "parity").mkdir(exist_ok=True)
+(out / "parity/index.html").write_text(viewer, encoding="utf8")

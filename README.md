@@ -2,13 +2,13 @@
 
 **Would your tests catch a wrong answer?** EvalMutant changes one detail in a known-good AI response and checks whether your scorer notices. The built-in demos need no API key, model call or live tool execution.
 
-[**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
+[**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
 
 ## Will a new grader still reject a wrong ticket ID?
 
 Python rejected a change from `9007199254740992` to `9007199254740993`. Promptfoo 0.128.0 object equality accepted it. When both IDs were strings, both graders rejected the change. This is a numeric representation boundary, not a model benchmark.
 
-Run from the 1.1 source tree with Python 3.10+. No provider, npm install or API key needed for the recorded replay:
+[**Inspect the 74 decisions**](https://ash1sh95.github.io/evalmutant/parity/) or run from the source tree with Python 3.10+. No provider, npm install or API key needed for the recorded replay:
 
 ```sh
 python -m emkit.parity demo --show --html parity.html
@@ -38,18 +38,19 @@ These counts measure sensitivity to the nine edits, not model accuracy.
 
 ## Quickstart
 
-Python 3.10+, preferably in a fresh virtual environment. For parity, run `python -m pip install .` from this source tree. For the original refund demo only, install the 1.0 release wheel from GitHub:
+Use Python 3.10+ in a fresh virtual environment. Install the 1.1 release wheel, or run `python -m pip install .` from this source tree.
 
 ```sh
-python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
+python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-1.1.0-py3-none-any.whl
+evalmutant-parity demo --show --html decisions.html
 evalmutant refund --compare exact --show --html refund.html
 ```
 
-Open `refund.html` locally to compare Route only with Exact JSON. The playground adds the custom Amount scorer as a third option.
+Open `decisions.html` for the grader comparison or `refund.html` for Route only versus Exact JSON. The playground adds the Amount scorer as a third option. The synthetic parity example intentionally reports BLOCK because the candidate misses a required check. Only `--gate` turns that finding into a nonzero exit code.
 
 | What you have | Where to start |
 | --- | --- |
-| A coding assistant | Extract the [skill ZIP](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) into its supported skills directory. Ask: “Use EvalMutant to compare the refund scorers and explain one missed change.” |
+| A coding assistant | Extract the [skill ZIP](https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-skill.zip) into its supported skills directory. Ask: “Use EvalMutant to compare the refund scorers and explain one missed change.” |
 | A Python evaluator | [Bring your own scorer](#bring-your-own-scorer) or inspect the [structured fixture](emkit/refund.json). |
 | Approved MLflow traces or an MCP client | [Optional integrations](docs/guide.md). |
 | CI or release reviews | [Regression checks](#catch-regressions-even-when-the-total-stays-flat), offline HTML, Markdown and JSON reports. |

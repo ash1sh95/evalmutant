@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +11,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ParityTests(unittest.TestCase):
+    def test_cli_rejects_null_review(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "policy.json"
+            path.write_text("null", encoding="utf8")
+            with self.assertRaises(SystemExit) as err, contextlib.redirect_stderr(io.StringIO()):
+                p.main(["compare", "--right", "strict", "--review", str(path), "--gate"])
+            self.assertEqual(err.exception.code, 2)
+
+    def test_gate_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "existing.html"
+            path.write_text("original", encoding="utf8")
+            with self.assertRaises(SystemExit) as err, contextlib.redirect_stderr(io.StringIO()):
+                p.main(["demo", "--html", str(path)])
+            self.assertEqual(err.exception.code, 2)
+            self.assertEqual(path.read_text(encoding="utf8"), "original")
+
+    def test_partial_grade_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            record = Path(folder) / "partial.json"
+            self.new["rows"].pop()
+            record.write_text(p.encode(self.new), encoding="utf8")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(p.main(["compare", "--right", str(record), "--json", "--gate"]), 3)
+            self.assertEqual(json.loads(out.getvalue())["policy"], "strict-json/1")
+
     def test_inert_report(self):
         self.old["grader"] = "</script><h1>test</h1>"
         report = p.compare(self.s, self.old, self.new)

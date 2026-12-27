@@ -5,3 +5,4 @@ prune examples/parity/node_modules
 recursive-include skills *.py *.md
 recursive-include scripts *.py
 recursive-include docs *.md *.json
+recursive-include docs/brand *.woff2 *.txt *.html *.css *.js

@@ -25,6 +25,7 @@ mark{background:#ffce87;color:#1d1b2c;border-radius:2px}
 @media(max-width:730px){.body{grid-template-columns:1fr}#list{max-height:190px}.stats button{min-width:28%;padding:7px}.stats button span{font-size:12px}article{padding:18px}}
 </style></head><body><main>
 <header><b>EvalMutant</b><span id="status"></span></header>
+<!-- hosted-navigation -->
 <h1>Decision parity</h1><p id="who"></p><p id="headline"></p>
 <div class="stats" id="stats" role="group" aria-label="Filter by finding"></div>
 <nav aria-label="Search probes"><input type="search" id="query" placeholder="Search case, change or field" aria-label="Search probes"><span id="count" aria-live="polite"></span></nav>
@@ -41,7 +42,7 @@ const verdict=v=>typeof v==='boolean'?(v?'Accept':'Reject'):v;
 $('status').textContent=r.status;
 $('who').textContent=r.left+' → '+r.right;
 $('headline').textContent=r.candidate_misses+' candidate decisions conflict with the reference policy across '+r.planned+' probes. '+r.counts.unresolved+' comparisons remain unresolved.';
-$('stamp').textContent=r.reviewed+' reviewed labels · Suite '+r.suite;
+$('stamp').textContent=r.policy+' · '+r.reviewed+' reviewed labels · Suite '+r.suite;
 let filter=['regression','shared_miss','unresolved','recovery','agree'].find(k=>r.counts[k])||'all';
 for(const [k,name] of Object.entries(labels)){
  const b=el('button','');b.dataset.kind=k;b.append(el('strong',k==='all'?r.planned:r.counts[k]),el('span',name));
@@ -51,6 +52,8 @@ function choose(row,button){
  for(const btn of $('list').children)btn.setAttribute('aria-current',String(btn===button));
  const detail=$('detail');
  detail.replaceChildren(el('h2',row.id+' · '+row.family),el('p',row.case+' at '+(row.path||'document root')));
+ const explanations={regression:'Only the baseline matched the policy.',recovery:'Only the candidate matched the policy.',shared_miss:'Both graders gave the same answer, but the policy requires the opposite.',agree:'Both graders matched the policy.',unresolved:'At least one grader has missing, unstable or errored results.'};
+ detail.append(el('p',explanations[row.verdict]));
  for(const [name,val] of [['Baseline',row.left],['Candidate',row.right],[row.reviewed?'Reviewed decision':'Reference policy',row.want]]){
   detail.append(el('h3',name),el('div',verdict(val)));
  }

@@ -1,6 +1,6 @@
 # EvalMutant 1.0 · integration guide
 
-Use synthetic fixtures first. Core requirements: Python 3.10+, standard library only. Optional integrations tested on Python 3.12. Install a local checkout with `python -m pip install .` or use the [release assets](https://github.com/ash1sh95/evalmutant/releases/tag/v1.0.0). Do not assume an identically named package on another registry is this release.
+Use synthetic fixtures first. Core requirements: Python 3.10+, standard library only. Optional integrations tested on Python 3.12. Install a local checkout with `python -m pip install .` or use the [release assets](https://github.com/ash1sh95/evalmutant/releases/tag/v1.1.0). Do not assume an identically named package on another registry is this release.
 
 ## Skill
 
