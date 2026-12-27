@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import importlib
 import json
 import re
@@ -140,6 +141,39 @@ def _load(spec: str) -> Scorer:
     return scorer
 
 
+def regressions(previous: Record, current: Record) -> list[Record]:
+    """Compare the same probes, not aggregate counts. Reject fixture drift."""
+    if not isinstance(previous, dict) or not current.get("fixture_id") or (
+        previous.get("fixture_id") != current["fixture_id"]
+    ):
+        raise ValueError("fixture changed or baseline missing fixture_id; review and regenerate")
+
+    def index(report):
+        rows = report.get("results")
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("missing baseline results")
+        statuses = {}
+        for row in rows:
+            if not isinstance(row, dict) or not all(
+                isinstance(row.get(k), str) for k in ("case", "mutation", "status")
+            ):
+                raise ValueError("invalid probe record")
+            key = (row["case"], row["mutation"])
+            if key in statuses or row["status"] not in ("caught", "survived"):
+                raise ValueError("duplicate probe or invalid status")
+            statuses[key] = row["status"]
+        return statuses
+
+    before, after = index(previous), index(current)
+    if before.keys() != after.keys():
+        raise ValueError("probe set changed; review and regenerate baseline")
+    return [
+        {"case": case, "mutation": mutation}
+        for (case, mutation), status in after.items()
+        if status == "survived" and before[case, mutation] == "caught"
+    ]
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", help="JSON fixture path, or 'demo'")
@@ -147,6 +181,7 @@ def main(argv=None) -> int:
     parser.add_argument("--json", action="store_true", help="print machine-readable results")
     parser.add_argument("--show", action="store_true", help="include original and mutated outputs")
     parser.add_argument("--max-survivors", type=int, help="exit 1 if this budget is exceeded")
+    parser.add_argument("--baseline", type=Path, help="fail on newly surviving probes vs JSON report")
     args = parser.parse_args(argv)
     try:
         if args.max_survivors is not None and args.max_survivors < 0:
@@ -169,6 +204,11 @@ def main(argv=None) -> int:
             cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))
             score = _load(args.scorer)
         report = audit(cases, score, include_outputs=args.show)
+        canonical = json.dumps(cases, sort_keys=True, allow_nan=False).encode()
+        report["fixture_id"] = hashlib.sha256(canonical).hexdigest()
+        if args.baseline:
+            previous = json.loads(args.baseline.read_text(encoding="utf-8"))
+            report["regressions"] = regressions(previous, report)
     except (ValueError, ImportError, AttributeError, OSError, TypeError) as exc:
         print(f"evalmutant: {exc}", file=sys.stderr)
         return 2
@@ -183,7 +223,10 @@ def main(argv=None) -> int:
         print(
             f"{report['cases']} cases | {report['caught']} caught | {report['survived']} survived"
         )
-    return int(args.max_survivors is not None and report["survived"] > args.max_survivors)
+        for row in report.get("regressions", []):
+            print(f"REGRESSED {row['case']} / {row['mutation']}")
+    over_budget = args.max_survivors is not None and report["survived"] > args.max_survivors
+    return int(over_budget or bool(report.get("regressions")))
 
 
 if __name__ == "__main__":

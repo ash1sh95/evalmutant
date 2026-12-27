@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import sys
 
 from agent_kit import load_dataset, score_case
 from examples.workspace_insight_agent import DATA, build_agent
@@ -9,15 +10,17 @@ from examples.workspace_insight_agent import DATA, build_agent
 from evalmutant import audit
 
 PIN = "bb4863353dbf2572b3cc76aa5169ac043c3d562a"
+UPDATED = "2d92cae66b3f5d1099ccd4c10495ac28f1d5ae15"
 ROOT = DATA.parents[1]
 
 
-def study():
+def study(updated=False):
     revision = subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
     ).strip()
-    if revision != PIN:
-        raise ValueError("Expected kit revision " + PIN)
+    target = UPDATED if updated else PIN
+    if revision != target:
+        raise ValueError("Expected kit revision " + target)
     cases = load_dataset(ROOT / "evals/dataset.jsonl")
     lookup = {case.id: case for case in cases}
     fixtures = []
@@ -42,6 +45,8 @@ def study():
         tool = lookup[expected["id"]].expected_tool
         return original(expected, actual) and actual["tools"] == ([tool] if tool else [])
 
+    if updated:
+        return {"revision": revision, "contracts": audit(fixtures, original)}
     return {
         "revision": revision,
         "original": audit(fixtures, original),
@@ -50,4 +55,4 @@ def study():
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(), indent=2))
+    print(json.dumps(study(updated="--updated" in sys.argv), indent=2))

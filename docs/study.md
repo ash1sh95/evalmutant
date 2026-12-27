@@ -17,6 +17,20 @@ diff -u docs/kit-results.json actual.json
 
 The [adapter](../examples/kit_study.py) builds a fresh mock agent for each of the eight original questions. Each variant starts from the unedited answer. For unexpected calls it adds search to non-search traces and billing to search traces. The study changes every eligible numeric token, including incidental values. It does not hand-select only the errors that a new scorer can detect.
 
+## Follow-up: applying the findings
+
+Keep the original checkout for comparison or switch it to the revision below.
+The updated scorer requires the exact ordered tools and the ordered nonnegative
+USD values on the two fixed-format invoices. It catches 32/47 changes. The
+15 survivors include row counts, job details and retrieval metadata. Not all
+of these values should be frozen. Both studies use synthetic data.
+
+```sh
+git -C ../kit checkout 2d92cae66b3f5d1099ccd4c10495ac28f1d5ae15
+PYTHONPATH=.:../kit/src:../kit python examples/kit_study.py --updated > updated.json
+diff -u docs/kit-updated.json updated.json
+```
+
 ## Where exact checking breaks
 
 If two read-only tools can run in either order, validate multiplicity instead of ordering. If an agent can retry transient failures, define a retry budget. For numbers, compare the business field to an independent source such as a decimal sum over fixture rows. Avoid requiring exact equality on every token of a generated answer.

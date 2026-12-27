@@ -48,6 +48,13 @@ An exact route solves a narrow problem. It still accepts changed amounts and can
 
 [Reproduce the study](docs/study.md) · [Explore three illustrative replays](https://ash1sh95.github.io/evaluation.html)
 
+### What changed after the study
+
+The [updated kit](https://github.com/ash1sh95/databricks-agent-kit/commit/2d92cae66b3f5d1099ccd4c10495ac28f1d5ae15)
+checks both the trace and ordered invoice amounts. It caught **32 of 47** edits,
+including eight additional dollar changes. Fifteen numeric edits still passed.
+[Inspect every result](docs/kit-updated.json).
+
 ## Bring your own scorer
 
 Start with a small [JSON fixture](examples/invoices.json) and a [scoring function](examples/scorers.py). Each case needs a unique string ID, a known-good output, and a list of operators. The optional expected object is never mutated.
@@ -86,6 +93,22 @@ Install locally with `python -m pip install .` to run the `evalmutant` command o
 | `swap_tools` | Exchange adjacent, different tool names. |
 | `extra_tool` | Append the name in the case's `extra_tool` property. No real tool executes. |
 | `drop_field` | Remove one top-level output field other than text or tools. |
+
+## Catch regressions even when the total stays flat
+
+If a scorer starts catching duplicate calls but stops checking money, a count
+budget alone can stay green. Compare individual probes on a fixed dataset:
+
+```sh
+# Once on a reviewed revision, save this report and commit it with the fixture.
+python -m evalmutant examples/invoices.json --scorer examples.scorers:exact --json > baseline.json
+# In CI, use the reviewed baseline, not one regenerated from the proposed scorer.
+python -m evalmutant examples/invoices.json --scorer examples.scorers:exact --baseline baseline.json
+```
+
+New survivors exit 1 and appear under `regressions` in JSON. Changed fixtures,
+missing probes and invalid baselines exit 2. Review changes to the mutation
+operators separately: a probe label does not identify its implementation.
 
 ## CI and trust boundaries
 

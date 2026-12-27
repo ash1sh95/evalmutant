@@ -17,3 +17,25 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python -m evalmutant examples/invoices.json --scorer examples.scorers:exact --max-survivors 0
+      - name: Verify installed CLI and baseline comparison
+        run: |
+          python -m pip install .
+          cd "$RUNNER_TEMP"
+          evalmutant demo --json > baseline.json
+          evalmutant demo --baseline baseline.json
+  study:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v6
+        with:
+          repository: ash1sh95/databricks-agent-kit
+          ref: 2d92cae66b3f5d1099ccd4c10495ac28f1d5ae15
+          path: kit
+          persist-credentials: false
+      - run: PYTHONPATH=.:kit/src:kit python examples/kit_study.py --updated | diff -u docs/kit-updated.json -
