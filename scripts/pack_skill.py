@@ -19,4 +19,5 @@ with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as archive:
     ]:
         archive.write(base / name, "evalmutant/scripts/" + name)
     archive.write(base / "LICENSE", "evalmutant/LICENSE")
+    archive.write(base / "LICENSE-NOTES.md", "evalmutant/LICENSE-NOTES.md")
 print(out)

@@ -8,7 +8,7 @@
 
 EvalMutant is free and open source. I do not earn money from this project. I offer no paid tiers or subscriptions, run no ads, and accept no donations or sponsorships for EvalMutant.
 
-This is my commitment as the maintainer. It does not limit anyone else’s rights under the [MIT License](LICENSE), including commercial use and redistribution.
+This is my commitment as the maintainer. It does not limit anyone else’s rights under the [MIT License](LICENSE), including commercial use and redistribution. See the [license notes](LICENSE-NOTES.md).
 
 ![Switch between route-only and exact scorers on a synthetic refund](docs/refund.gif)
 
