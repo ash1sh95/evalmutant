@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.1.0 · Decision parity
+
+- Generate paired JSON probes for equality graders. Check both against a strict policy or a suite-specific reviewed label file.
+- Replay recorded Promptfoo 0.128.0 decisions offline or reproduce them with the locked Node adapter.
+- Inspect individual findings in a standalone HTML report. Fail a CI gate on candidate violations or unresolved evidence.
+- Add the parity runner to the offline skill. No changes to the 1.0 refund, SQL or Spark command formats.
+
 ## 1.0.0
 
 - Test nested tool arguments, structured outputs and citation IDs without executing the recorded tools.

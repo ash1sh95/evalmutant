@@ -188,7 +188,7 @@ def regressions(previous: Record, current: Record) -> list[Record]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", help="JSON fixture path, 'refund' or 'demo'")
-    parser.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    parser.add_argument("--version", action="version", version="%(prog)s 1.1.0")
     parser.add_argument("--html", type=Path, help="write an offline interactive report")
     parser.add_argument("--markdown", type=Path, help="write a Markdown summary")
     parser.add_argument("--report", type=Path, help="save JSON separately from console output")

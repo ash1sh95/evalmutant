@@ -1,5 +1,7 @@
 include CHANGELOG.md CONTRIBUTING.md LICENSE-NOTES.md
 recursive-include examples *.py *.json *.txt
+include examples/parity/replay.mjs
+prune examples/parity/node_modules
 recursive-include skills *.py *.md
 recursive-include scripts *.py
 recursive-include docs *.md *.json

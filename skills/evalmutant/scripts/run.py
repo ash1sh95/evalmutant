@@ -14,6 +14,10 @@ elif (
     sys.path.insert(0, str(here.parents[2]))
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["parity"]:
+        from emkit.parity import main
+
+        raise SystemExit(main(sys.argv[2:]))
     from evalmutant import main
 
     raise SystemExit(main())

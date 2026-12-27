@@ -1,0 +1,525 @@
+{
+  "format": "evalmutant.parity/1",
+  "suite": "7c84c9932e5c4e9497579229b5debb2c9cc608172877a683562c54e6be481792",
+  "grader": "promptfoo@0.128.0/equals",
+  "rows": [
+    {
+      "id": "p0000",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0001",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0002",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0003",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0004",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0005",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0006",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0007",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0008",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0009",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0010",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0011",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0012",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0013",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0014",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0015",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0016",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0017",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0018",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0019",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0020",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0021",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0022",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0023",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0024",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0025",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0026",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0027",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0028",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0029",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0030",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0031",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0032",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0033",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0034",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0035",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0036",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0037",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0038",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0039",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0040",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0041",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0042",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0043",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0044",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0045",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0046",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0047",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0048",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0049",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0050",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0051",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0052",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0053",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0054",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0055",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0056",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0057",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0058",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0059",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0060",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0061",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0062",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0063",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0064",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0065",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0066",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0067",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0068",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0069",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0070",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0071",
+      "votes": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "p0072",
+      "votes": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "p0073",
+      "votes": [
+        false,
+        false
+      ]
+    }
+  ]
+}

@@ -14,6 +14,9 @@ with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         "evalmutant.py",
         "emkit/__init__.py",
         "emkit/reports.py",
+        "emkit/parity.py",
+        "emkit/parity.html",
+        "emkit/promptfoo.json",
         "emkit/refund.json",
         "emkit/template.html",
     ]:

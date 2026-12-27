@@ -4,6 +4,18 @@
 
 [**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
 
+## Will a new grader still reject a wrong ticket ID?
+
+Python rejected a change from `9007199254740992` to `9007199254740993`. Promptfoo 0.128.0 object equality accepted it. When both IDs were strings, both graders rejected the change. This is a numeric representation boundary, not a model benchmark.
+
+Run from the 1.1 source tree with Python 3.10+. No provider, npm install or API key needed for the recorded replay:
+
+```sh
+python -m emkit.parity demo --show --html parity.html
+```
+
+Open the local report. Across 74 synthetic probes the graders disagreed 5 times and **both differed from the strict reference on 18 more**. Decide which rules apply to your application before using the gate. [Reproduce the experiment, review labels or connect a grader](docs/parity.md).
+
 ## No monetization
 
 EvalMutant is free and open source. I do not earn money from this project. I offer no paid tiers or subscriptions, run no ads, and accept no donations or sponsorships for EvalMutant.
@@ -26,7 +38,7 @@ These counts measure sensitivity to the nine edits, not model accuracy.
 
 ## Quickstart
 
-Python 3.10+, preferably in a fresh virtual environment. Install the release wheel from GitHub:
+Python 3.10+, preferably in a fresh virtual environment. For parity, run `python -m pip install .` from this source tree. For the original refund demo only, install the 1.0 release wheel from GitHub:
 
 ```sh
 python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
