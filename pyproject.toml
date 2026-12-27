@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalmutant"
+version = "0.1.0"
+description = "Mutation tests for the scoring functions behind AI agent evaluations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+authors = [{name = "Ashish Arun"}]
+
+[project.scripts]
+evalmutant = "evalmutant:main"
+
+[project.urls]
+Repository = "https://github.com/ash1sh95/evalmutant"
+
+[tool.setuptools]
+py-modules = ["evalmutant"]
+
+[tool.ruff]
+line-length = 100

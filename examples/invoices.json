@@ -1,0 +1,14 @@
+[
+  {
+    "id":"invoice",
+    "output":{"text":"Total $1,424.95","tools":["billing"]},
+    "expected":{"text":"Total $1,424.95","tools":["billing"]},
+    "operators":["number","drop_tool","repeat_tool"]
+  },
+  {
+    "id":"decline",
+    "output":{"text":"Outside my scope.","tools":[]},
+    "expected":{"text":"Outside my scope.","tools":[]},
+    "operators":["extra_tool"],"extra_tool":"billing"
+  }
+]
