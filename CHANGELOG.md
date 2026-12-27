@@ -1,5 +1,10 @@
 # Release notes
 
+## 1.2.0rc1 · Enterprise pilot
+
+- The mutation CLI and trend reader now reject duplicate input keys and non-finite numbers rather than silently accepting ambiguous control files. Duplicate keys inside generated response strings remain valid test subjects.
+- Add opt-in aggregate CI output and explicit gate requirements to both CLI audit paths. See [pilot guide](docs/pilot.md).
+
 ## 1.1.0 · Decision parity
 
 - Generate paired JSON probes for equality graders. Check both against a strict policy or a suite-specific reviewed label file.

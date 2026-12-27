@@ -51,6 +51,11 @@ jobs:
           cd "$RUNNER_TEMP"
           evalmutant demo --json > baseline.json
           evalmutant demo --baseline baseline.json
+          evalmutant refund --scorer exact --max-survivors 0 --ci
+          evalmutant-parity compare --right strict --ci
+          result=0
+          evalmutant-parity demo --ci || result=$?
+          test "$result" = 1
   sql:
     runs-on: ubuntu-latest
     steps:

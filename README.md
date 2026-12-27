@@ -1,5 +1,7 @@
 [![EvalMutant: mutation testing for AI evaluations. A violet ASCII cube with a single displaced orange block.](docs/brand/evalmutant.png)](https://ash1sh95.github.io/evalmutant/)
 
+**Pilot build · 1.2.0rc1.** See the [enterprise pilot guide](docs/pilot.md) for counts-only CI, deployment boundaries and acceptance criteria. Use the included wheel or install this source tree. The public 1.1 release below does not include `--ci`.
+
 **Would your tests catch a wrong answer?** EvalMutant changes one detail in a known-good AI response and checks whether your scorer notices. The built-in demos need no API key, model call or live tool execution.
 
 [**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)

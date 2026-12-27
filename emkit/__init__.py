@@ -5,7 +5,25 @@ import math
 from copy import deepcopy
 from importlib.resources import files
 
+__version__ = "1.2.0rc1"
+
 STRUCTURED = ("change_arg", "drop_arg", "change_field", "drop_citation", "change_citation")
+
+
+def decode(raw):
+    """Reject ambiguous or non-finite JSON in input records."""
+
+    def unique(pairs):
+        out = {}
+        for key, value in pairs:
+            if key in out:
+                raise ValueError("duplicate object member")
+            out[key] = value
+        return out
+
+    value = json.loads(raw, object_pairs_hook=unique)
+    json.dumps(value, allow_nan=False)
+    return value
 
 
 def refund():

@@ -7,7 +7,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from emkit import exact
+from emkit import __version__, decode, exact
 
 VERSION = "evalmutant.parity/1"
 POLICY = "strict-json/1"
@@ -16,21 +16,6 @@ EXAMPLES = [
     {"id": "ticket", "expected": {"ticket": 9007199254740992, "priority": 0}},
     {"id": "contact", "expected": {"name": "Renée", "codes": [1, 2], "note": None}},
 ]
-
-
-def _unique(pairs):
-    out = {}
-    for key, value in pairs:
-        if key in out:
-            raise ValueError("duplicate object member")
-        out[key] = value
-    return out
-
-
-def decode(raw):
-    value = json.loads(raw, object_pairs_hook=_unique)
-    encode(value)
-    return value
 
 
 def encode(value):
@@ -362,7 +347,17 @@ def main(argv=None):
         help="exit 1 for BLOCK, 3 for REVIEW, 0 for CLEAR; invalid input exits 2",
     )
     parser.add_argument("--html", type=Path, help="create a new standalone reviewer report")
+    parser.add_argument(
+        "--ci",
+        action="store_true",
+        help="enforce the gate with aggregate-only JSON; no case or grader names",
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     args = parser.parse_args(argv)
+    if args.ci:
+        if args.action not in ("demo", "compare") or args.html or args.show:
+            parser.error("--ci requires demo or compare without --html or --show")
+        args.gate = True
     if args.action == "compare" and not args.right:
         parser.error("compare requires --right GRADER_OR_FILE")
     if args.action not in ("demo", "compare") and (
@@ -407,9 +402,22 @@ def main(argv=None):
         if args.html:
             with args.html.open("x", encoding="utf8") as handle:
                 handle.write(render(report))
-        print(encode(report) if args.json else summary(report))
+        if args.ci:
+            totals = {
+                k: report[k]
+                for k in ("policy", "status", "planned", "reviewed", "candidate_misses", "counts")
+            }
+            print(
+                encode(
+                    {"schema": "evalmutant.ci/1", "engine": __version__, "kind": "parity", **totals}
+                )
+            )
+        else:
+            print(encode(report) if args.json else summary(report))
         return {"CLEAR": 0, "BLOCK": 1, "REVIEW": 3}[report["status"]] if args.gate else 0
     except (OSError, ValueError, RecursionError, OverflowError) as exc:
+        if args.ci:
+            parser.error("invalid input; inspect privately without --ci")
         parser.error(str(exc))
 
 
