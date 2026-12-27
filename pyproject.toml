@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalmutant"
-version = "0.1.0"
+version = "0.2.0"
 description = "Mutation tests for the scoring functions behind AI agent evaluations."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,12 +14,20 @@ authors = [{name = "Ashish Arun"}]
 
 [project.scripts]
 evalmutant = "evalmutant:main"
+evalmutant-sql = "evalmutant_sql.__main__:main"
+
+[project.optional-dependencies]
+duckdb = ["duckdb>=1.2,<2"]
 
 [project.urls]
 Repository = "https://github.com/ash1sh95/evalmutant"
 
 [tool.setuptools]
 py-modules = ["evalmutant"]
+packages = ["evalmutant_sql"]
+
+[tool.setuptools.package-data]
+evalmutant_sql = ["*.json"]
 
 [tool.ruff]
 line-length = 100

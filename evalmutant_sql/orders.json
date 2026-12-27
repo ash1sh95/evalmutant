@@ -1,0 +1,153 @@
+{
+  "question": "What is the gross value in cents of orders placed in January 2026 with at least one settled payment? Count each order once.",
+  "schema": [
+    "CREATE TABLE orders (id INTEGER PRIMARY KEY, placed VARCHAR NOT NULL, cents INTEGER NOT NULL CHECK (cents >= 0))",
+    "CREATE TABLE payments (id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES orders(id), state VARCHAR NOT NULL CHECK (state IN ('settled','failed')))"
+  ],
+  "reference": "SELECT COALESCE(SUM(o.cents),0) FROM orders o WHERE o.placed >= '2026-01-01' AND o.placed < '2026-02-01' AND EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.id AND p.state='settled')",
+  "candidate": "SELECT COALESCE(SUM(o.cents),0) FROM orders o JOIN payments p ON p.order_id=o.id WHERE o.placed >= '2026-01-01' AND o.placed < '2026-02-01' AND p.state='settled'",
+  "base": {
+    "orders": [
+      [
+        1,
+        "2026-01-12",
+        4400
+      ],
+      [
+        2,
+        "2026-01-18",
+        5600
+      ]
+    ],
+    "payments": [
+      [
+        10,
+        1,
+        "settled"
+      ],
+      [
+        20,
+        2,
+        "settled"
+      ]
+    ]
+  },
+  "changes": {
+    "second settlement": {
+      "payments": [
+        [
+          11,
+          1,
+          "settled"
+        ]
+      ]
+    },
+    "failed retry": {
+      "payments": [
+        [
+          21,
+          2,
+          "failed"
+        ]
+      ]
+    },
+    "unpaid order": {
+      "orders": [
+        [
+          3,
+          "2026-01-10",
+          3300
+        ]
+      ]
+    },
+    "failed only": {
+      "orders": [
+        [
+          4,
+          "2026-01-12",
+          4000
+        ]
+      ],
+      "payments": [
+        [
+          40,
+          4,
+          "failed"
+        ]
+      ]
+    },
+    "start boundary": {
+      "orders": [
+        [
+          5,
+          "2026-01-01",
+          7600
+        ]
+      ],
+      "payments": [
+        [
+          50,
+          5,
+          "settled"
+        ]
+      ]
+    },
+    "same value different order": {
+      "orders": [
+        [
+          6,
+          "2026-01-13",
+          7600
+        ]
+      ],
+      "payments": [
+        [
+          60,
+          6,
+          "settled"
+        ]
+      ]
+    },
+    "next month": {
+      "orders": [
+        [
+          7,
+          "2026-02-01",
+          9700
+        ]
+      ],
+      "payments": [
+        [
+          70,
+          7,
+          "settled"
+        ]
+      ]
+    },
+    "prior year": {
+      "orders": [
+        [
+          8,
+          "2025-01-22",
+          8200
+        ]
+      ],
+      "payments": [
+        [
+          80,
+          8,
+          "settled"
+        ]
+      ]
+    },
+    "unassigned payment": {
+      "payments": [
+        [
+          90,
+          null,
+          "settled"
+        ]
+      ]
+    }
+  }
+}

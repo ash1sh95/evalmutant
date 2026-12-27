@@ -1,6 +1,33 @@
 # EvalMutant
 
-**Would your agent eval pass a wrong answer?** Test the scorer by changing a single number, tool call, or output field in a known-good response.
+**Catch AI answers that are right by accident.** Change the data under a SQL query, or change an agent output to see whether your scorer notices.
+
+[SQL counterexamples](docs/sql.md) · [Agent evaluation study](docs/study.md) · [CI](https://github.com/ash1sh95/evalmutant/actions)
+
+## Two queries agree on revenue. Which one double-counts orders?
+
+Both say $100 on the base data. Add a second settled payment for an existing order and a join counts that order twice. EvalMutant finds the disagreement and removes unrelated rows until you have a small regression fixture.
+
+```sh
+git clone https://github.com/ash1sh95/evalmutant.git
+cd evalmutant
+python -m pip install .
+evalmutant-sql demo --save witness.json
+# Expected exit 1: this example deliberately includes a wrong query.
+evalmutant-sql witness.json
+```
+
+```text
+Base snapshot: match
+9 of 46 worlds differ
+First difference: second settlement
+Reduced from 5 to 3 input rows
+Reference: [[4400]] Candidate: [[8800]]
+```
+
+An attempted fix, `SUM(DISTINCT cents)`, passes every single change and fails when two different orders have the same total. [See all 13 curated queries](docs/sql-results.md). These are authored examples, not a model leaderboard. Use only reviewed SQL and synthetic data; this is not a sandbox.
+
+## Test an agent scorer
 
 <img src="docs/cover.jpg" alt="EvalMutant: one changed component in a cube" width="100%">
 
