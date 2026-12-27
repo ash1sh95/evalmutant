@@ -14,9 +14,11 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Any
 
+from emkit import STRUCTURED, exact, refund, route, structured, validate
+
 Record = dict[str, Any]
 Scorer = Callable[[Record, Record], bool]
-OPS = ("number", "drop_tool", "repeat_tool", "swap_tools", "extra_tool", "drop_field")
+OPS = ("number", "drop_tool", "repeat_tool", "swap_tools", "extra_tool", "drop_field") + STRUCTURED
 NUMBER = re.compile(r"(?<![\w.,+-])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d)")
 
 
@@ -37,11 +39,13 @@ def mutations(output: Record, operators: list[str], extra: str | None = None):
         raise ValueError(f"operators must be a nonempty list drawn from {OPS}")
     if len(operators) != len(set(operators)):
         raise ValueError("operators must be unique")
-    text, tools = output.get("text", ""), output.get("tools", [])
+    validate(output, operators)
+    tool_key = "calls" if "calls" in output else "tools"
+    text, tools = output.get("text", ""), output.get(tool_key, [])
     if (
         not isinstance(text, str)
         or not isinstance(tools, list)
-        or not all(isinstance(t, str) and t for t in tools)
+        or (tool_key == "tools" and not all(isinstance(t, str) and t for t in tools))
     ):
         raise ValueError("text must be a string; tools must be a list of nonempty strings")
     if "number" in operators:
@@ -50,19 +54,21 @@ def mutations(output: Record, operators: list[str], extra: str | None = None):
             yield f"number:{i}", dict(output, text=edited)
     for i, tool in enumerate(tools):
         if "drop_tool" in operators:
-            yield f"drop_tool:{i}", dict(output, tools=tools[:i] + tools[i + 1 :])
+            yield f"drop_tool:{i}", {**output, tool_key: tools[:i] + tools[i + 1 :]}
         if "repeat_tool" in operators:
-            yield f"repeat_tool:{i}", dict(output, tools=tools[:i] + [tool] + tools[i:])
+            yield f"repeat_tool:{i}", {**output, tool_key: tools[:i] + [tool] + tools[i:]}
         if "swap_tools" in operators and i and tools[i - 1] != tool:
             swapped = tools.copy()
             swapped[i - 1], swapped[i] = swapped[i], swapped[i - 1]
-            yield f"swap_tools:{i - 1}", dict(output, tools=swapped)
+            yield f"swap_tools:{i - 1}", {**output, tool_key: swapped}
     if "extra_tool" in operators:
         if not isinstance(extra, str) or not extra.strip():
             raise ValueError("extra_tool requires an explicit tool name")
-        yield "extra_tool:0", dict(output, tools=tools + [extra])
+        added = extra if tool_key == "tools" else {"name": extra, "arguments": {}}
+        yield "extra_tool:0", {**output, tool_key: tools + [added]}
+    yield from structured(output, operators)
     if "drop_field" in operators:
-        for key in sorted(output.keys() - {"text", "tools"}):
+        for key in sorted(output.keys() - {"text", "tools", "calls"}):
             yield f"drop_field:{key}", {k: v for k, v in output.items() if k != key}
 
 
@@ -101,6 +107,9 @@ def audit(cases: list[Record], score: Scorer, *, include_outputs=False) -> Recor
         base = case.get("output")
         if not isinstance(base, dict) or not isinstance(case.get("expected", {}), dict):
             raise TypeError(f"{name}: output and expected must be objects")
+        json.dumps(base, allow_nan=False)
+        if isinstance(case.get("operators"), list):
+            validate(base, case["operators"])
         if not _check(score, case, base, "baseline"):
             raise ValueError(f"{name}: baseline rejected; fix the fixture or scorer first")
         probes = mutations(base, case.get("operators", []), case.get("extra_tool"))
@@ -143,8 +152,10 @@ def _load(spec: str) -> Scorer:
 
 def regressions(previous: Record, current: Record) -> list[Record]:
     """Compare the same probes, not aggregate counts. Reject fixture drift."""
-    if not isinstance(previous, dict) or not current.get("fixture_id") or (
-        previous.get("fixture_id") != current["fixture_id"]
+    if (
+        not isinstance(previous, dict)
+        or not current.get("fixture_id")
+        or (previous.get("fixture_id") != current["fixture_id"])
     ):
         raise ValueError("fixture changed or baseline missing fixture_id; review and regenerate")
 
@@ -176,12 +187,19 @@ def regressions(previous: Record, current: Record) -> list[Record]:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", help="JSON fixture path, or 'demo'")
+    parser.add_argument("cases", help="JSON fixture path, 'refund' or 'demo'")
+    parser.add_argument("--version", action="version", version="%(prog)s 1.0.0")
+    parser.add_argument("--html", type=Path, help="write an offline interactive report")
+    parser.add_argument("--markdown", type=Path, help="write a Markdown summary")
+    parser.add_argument("--report", type=Path, help="save JSON separately from console output")
+    parser.add_argument("--compare", help="second scorer: exact, route or module:function")
     parser.add_argument("--scorer", help="trusted Python module:function")
     parser.add_argument("--json", action="store_true", help="print machine-readable results")
     parser.add_argument("--show", action="store_true", help="include original and mutated outputs")
     parser.add_argument("--max-survivors", type=int, help="exit 1 if this budget is exceeded")
-    parser.add_argument("--baseline", type=Path, help="fail on newly surviving probes vs JSON report")
+    parser.add_argument(
+        "--baseline", type=Path, help="fail on newly surviving probes vs JSON report"
+    )
     args = parser.parse_args(argv)
     try:
         if args.max_survivors is not None and args.max_survivors < 0:
@@ -199,16 +217,25 @@ def main(argv=None) -> int:
             ]
             score = demo_score
         else:
-            if not args.scorer:
-                raise ValueError("--scorer is required for custom fixtures")
-            cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))
-            score = _load(args.scorer)
+            if args.cases == "refund":
+                cases = refund()
+            else:
+                if not args.scorer:
+                    raise ValueError("--scorer is required for custom fixtures")
+                cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+            score = resolve(args.scorer or "route")
         report = audit(cases, score, include_outputs=args.show)
         canonical = json.dumps(cases, sort_keys=True, allow_nan=False).encode()
         report["fixture_id"] = hashlib.sha256(canonical).hexdigest()
+        if args.compare:
+            other = audit(cases, resolve(args.compare))
+            report["comparison"] = dict(other, scorer=args.compare)
         if args.baseline:
             previous = json.loads(args.baseline.read_text(encoding="utf-8"))
             report["regressions"] = regressions(previous, report)
+        from emkit.reports import write_reports
+
+        write_reports(report, args)
     except (ValueError, ImportError, AttributeError, OSError, TypeError) as exc:
         print(f"evalmutant: {exc}", file=sys.stderr)
         return 2
@@ -221,12 +248,21 @@ def main(argv=None) -> int:
                 print("  -", json.dumps(row["before"]))
                 print("  +", json.dumps(row["after"]))
         print(
-            f"{report['cases']} cases | {report['caught']} caught | {report['survived']} survived"
+            f"{report['cases']} {'case' if report['cases'] == 1 else 'cases'} | {report['caught']} caught | {report['survived']} survived"
         )
         for row in report.get("regressions", []):
             print(f"REGRESSED {row['case']} / {row['mutation']}")
+        if args.compare:
+            print(
+                f"Comparison ({args.compare}): {other['caught']} caught | {other['survived']} survived"
+            )
     over_budget = args.max_survivors is not None and report["survived"] > args.max_survivors
     return int(over_budget or bool(report.get("regressions")))
+
+
+def resolve(spec):
+    builtins = {"route": route, "exact": exact}
+    return builtins[spec] if spec in builtins else _load(spec)
 
 
 if __name__ == "__main__":

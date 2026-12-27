@@ -1,0 +1,16 @@
+[
+  {
+    "id": "refund",
+    "expected": {
+      "calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}],
+      "fields": {"currency": "USD"},
+      "citations": ["policy-7"]
+    },
+    "output": {
+      "calls": [{"name": "calculate_refund", "arguments": {"order": "ORD-42", "amount_cents": 12500}}],
+      "fields": {"currency": "USD"},
+      "citations": ["policy-7"]
+    },
+    "operators": ["drop_tool","repeat_tool","change_arg","drop_arg","change_field","drop_citation","change_citation"]
+  }
+]

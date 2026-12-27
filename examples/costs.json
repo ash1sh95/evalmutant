@@ -1,0 +1,6 @@
+[
+  {"variant":"small","case":"a","cost_usd":"0.003","latency_ms":140,"passed":true},
+  {"variant":"small","case":"b","cost_usd":"0.003","latency_ms":170,"passed":false},
+  {"variant":"large","case":"a","cost_usd":"0.005","latency_ms":240,"passed":true},
+  {"variant":"large","case":"b","cost_usd":"0.005","latency_ms":290,"passed":true}
+]

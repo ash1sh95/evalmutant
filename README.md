@@ -1,6 +1,29 @@
 # EvalMutant
 
-**Catch AI answers that are right by accident.** Change the data under a SQL query, or change an agent output to see whether your scorer notices.
+**Your AI passed the test. Would a wrong answer pass too?** EvalMutant makes one controlled change at a time and checks whether your scorer notices. No API key, model call or live tool execution in the built-in demos.
+
+[**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
+
+![Switch between route-only and exact scorers on a synthetic refund](docs/refund.gif)
+
+## Quickstart
+
+Python 3.10+, preferably in a fresh virtual environment. Install the release wheel from GitHub:
+
+```sh
+python -m pip install https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-1.0.0-py3-none-any.whl
+evalmutant refund --compare exact --show --html refund.html
+```
+
+Open `refund.html` locally. The simulated tool call is correct but the amount changes from $125.00 to $125.01. **Checking names catches 2 of 9 edits. Checking exact JSON catches 9.** Neither number measures model accuracy. Exact equality is an intentionally strict control for this fixed schema, not a general-purpose recommendation.
+
+| What you have | Where to start |
+| --- | --- |
+| A coding assistant | Extract the [skill ZIP](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) into its supported skills directory. Ask: “Use EvalMutant to compare the refund scorers and explain one missed change.” |
+| A Python evaluator | [Bring your own scorer](#bring-your-own-scorer) or inspect the [structured fixture](emkit/refund.json). |
+| Approved MLflow traces or an MCP client | [Optional integrations](docs/guide.md). |
+| CI or release reviews | [Regression checks](#catch-regressions-even-when-the-total-stays-flat), offline HTML, Markdown and JSON reports. |
+| SQL or Spark | Try the studies below. |
 
 [Spark tool contracts](docs/contracts.md) · [SQL counterexamples](docs/sql.md) · [Agent evaluation study](docs/study.md) · [CI](https://github.com/ash1sh95/evalmutant/actions)
 
@@ -41,7 +64,7 @@ An agent reports **$1,425.95** instead of **$1,424.95**. The tool was right. The
 
 EvalMutant replays controlled mistakes through your own Python scorer. No model calls, framework dependencies or hosted service required.
 
-## Try it in 30 seconds
+## A second example: invoices
 
 Use Python 3.10 or later. No install is needed inside the checkout.
 
@@ -126,6 +149,9 @@ Install locally with `python -m pip install .` to run the `evalmutant` command o
 | `swap_tools` | Exchange adjacent, different tool names. |
 | `extra_tool` | Append the name in the case's `extra_tool` property. No real tool executes. |
 | `drop_field` | Remove one top-level output field other than text or tools. |
+| `change_arg`, `drop_arg` | Change or remove one scalar leaf in `calls[i].arguments`, including nested dictionaries and arrays. |
+| `change_field` | Change one scalar leaf in a structured `fields` object. |
+| `drop_citation`, `change_citation` | Omit or edit a citation ID in `citations`. No documents are fetched. |
 
 ## Catch regressions even when the total stays flat
 
@@ -148,7 +174,7 @@ operators separately: a probe label does not identify its implementation.
 - Exit **0** for a completed run within budget (informational by default), **1** above `--max-survivors`, **2** for invalid fixtures, scorer errors or rejected baselines. Use pinned fixtures with count budgets; review the JSON diff when the set changes.
 - Each baseline and variant is scored twice on independent copies. A disagreement stops the run. This check does not prove determinism. Identical edited outputs are counted once per case.
 - Scorers run as ordinary Python in your process. Only import trusted, side-effect-free functions. The built-in runner is offline; your scorer may not be. Use synthetic fixtures. Output text is omitted by default but case IDs, field names and scorer logs can still reveal data.
-- The default model is an ordered list of tool **names** and text. It does not validate arguments, judge factuality, or simulate the effects of tool execution.
+- Choose ordered `tools` names or structured `calls`, never both. The scorer decides what counts as an error. The engine does not establish factuality, verify citation entailment, simulate side effects or measure production reliability.
 
 Run tests with `python -m unittest discover -s tests -v`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the smallest useful contribution.
 
