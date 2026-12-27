@@ -1,0 +1,1660 @@
+{
+  "runtime": {
+    "adapter": "unity",
+    "uc_ai": "0.9.0.dev0",
+    "sdk": "0.180.0",
+    "spark": "4.0.1"
+  },
+  "cases": [
+    {
+      "id": "interval/pos/carry/1",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.9' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        900000
+      ],
+      "actual": [
+        "timedelta_us",
+        900000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/2",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.99' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        990000
+      ],
+      "actual": [
+        "timedelta_us",
+        990000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/3",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999000
+      ],
+      "actual": [
+        "timedelta_us",
+        999000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/4",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.9999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999900
+      ],
+      "actual": [
+        "timedelta_us",
+        999900
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/5",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.99999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999990
+      ],
+      "actual": [
+        "timedelta_us",
+        999990
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/6",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999999
+      ],
+      "actual": [
+        "timedelta_us",
+        999999
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/carry/7",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.9999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.9999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/carry/8",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.99999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.99999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/carry/9",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.999999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.999999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/tiny/1",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.0' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/2",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.00' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/3",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/4",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.0000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/5",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.00000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/6",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.000000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/tiny/7",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.0000009' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.0000009' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/tiny/8",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.00000099' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.00000099' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/tiny/9",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.000000999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.000000999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/mixed/1",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.1' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        100000
+      ],
+      "actual": [
+        "timedelta_us",
+        100000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/2",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.12' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        120000
+      ],
+      "actual": [
+        "timedelta_us",
+        120000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/3",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.123' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123000
+      ],
+      "actual": [
+        "timedelta_us",
+        123000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/4",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.1234' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123400
+      ],
+      "actual": [
+        "timedelta_us",
+        123400
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/5",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.12345' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123450
+      ],
+      "actual": [
+        "timedelta_us",
+        123450
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/6",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.123456' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123456
+      ],
+      "actual": [
+        "timedelta_us",
+        123456
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/pos/mixed/7",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.1234567' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.1234567' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/mixed/8",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.12345678' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.12345678' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/pos/mixed/9",
+      "family": "interval",
+      "literal": "INTERVAL '0 00:00:00.123456789' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '0 00:00:00.123456789' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/carry/1",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.9' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -900000
+      ],
+      "actual": [
+        "timedelta_us",
+        -900000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/2",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.99' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -990000
+      ],
+      "actual": [
+        "timedelta_us",
+        -990000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/3",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999000
+      ],
+      "actual": [
+        "timedelta_us",
+        -999000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/4",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.9999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999900
+      ],
+      "actual": [
+        "timedelta_us",
+        -999900
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/5",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.99999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999990
+      ],
+      "actual": [
+        "timedelta_us",
+        -999990
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/6",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "timedelta_us",
+        -999999
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/carry/7",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.9999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.9999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/carry/8",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.99999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.99999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/carry/9",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.999999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.999999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/tiny/1",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.0' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/2",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.00' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/3",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/4",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.0000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/5",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.00000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/6",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.000000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/tiny/7",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.0000009' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.0000009' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/tiny/8",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.00000099' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.00000099' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/tiny/9",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.000000999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.000000999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/mixed/1",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.1' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -100000
+      ],
+      "actual": [
+        "timedelta_us",
+        -100000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/2",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.12' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -120000
+      ],
+      "actual": [
+        "timedelta_us",
+        -120000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/3",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.123' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123000
+      ],
+      "actual": [
+        "timedelta_us",
+        -123000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/4",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.1234' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123400
+      ],
+      "actual": [
+        "timedelta_us",
+        -123400
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/5",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.12345' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123450
+      ],
+      "actual": [
+        "timedelta_us",
+        -123450
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/6",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.123456' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "timedelta_us",
+        -123456
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/neg/mixed/7",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.1234567' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.1234567' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/mixed/8",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.12345678' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.12345678' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/neg/mixed/9",
+      "family": "interval",
+      "literal": "INTERVAL '-0 00:00:00.123456789' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL '-0 00:00:00.123456789' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/carry/1",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.9' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -900000
+      ],
+      "actual": [
+        "timedelta_us",
+        -900000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/2",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.99' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -990000
+      ],
+      "actual": [
+        "timedelta_us",
+        -990000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/3",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999000
+      ],
+      "actual": [
+        "timedelta_us",
+        -999000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/4",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.9999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999900
+      ],
+      "actual": [
+        "timedelta_us",
+        -999900
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/5",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.99999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999990
+      ],
+      "actual": [
+        "timedelta_us",
+        -999990
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/6",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "timedelta_us",
+        -999999
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/carry/7",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.9999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.9999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/carry/8",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.99999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.99999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/carry/9",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.999999999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -999999
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.999999999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/tiny/1",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.0' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/2",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.00' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/3",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/4",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.0000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/5",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.00000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/6",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.000000' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "timedelta_us",
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/tiny/7",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.0000009' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.0000009' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/tiny/8",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.00000099' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.00000099' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/tiny/9",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.000000999' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        0
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.000000999' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/mixed/1",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.1' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -100000
+      ],
+      "actual": [
+        "timedelta_us",
+        -100000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/2",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.12' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -120000
+      ],
+      "actual": [
+        "timedelta_us",
+        -120000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/3",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.123' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123000
+      ],
+      "actual": [
+        "timedelta_us",
+        -123000
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/4",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.1234' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123400
+      ],
+      "actual": [
+        "timedelta_us",
+        -123400
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/5",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.12345' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123450
+      ],
+      "actual": [
+        "timedelta_us",
+        -123450
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/6",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.123456' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "timedelta_us",
+        -123456
+      ],
+      "match": true
+    },
+    {
+      "id": "interval/outer/mixed/7",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.1234567' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.1234567' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/mixed/8",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.12345678' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.12345678' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "interval/outer/mixed/9",
+      "family": "interval",
+      "literal": "INTERVAL -'0 00:00:00.123456789' DAY TO SECOND",
+      "sql_type": "interval day to second",
+      "expected": [
+        "timedelta_us",
+        -123456
+      ],
+      "actual": [
+        "str",
+        "INTERVAL -'0 00:00:00.123456789' DAY TO SECOND"
+      ],
+      "match": false
+    },
+    {
+      "id": "binary/1",
+      "family": "binary",
+      "literal": "X'0'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "00"
+      ],
+      "actual": [
+        "binary",
+        "00"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/2",
+      "family": "binary",
+      "literal": "X'01'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01"
+      ],
+      "actual": [
+        "binary",
+        "01"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/3",
+      "family": "binary",
+      "literal": "X'01a'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001a"
+      ],
+      "actual": [
+        "binary",
+        "001a"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/4",
+      "family": "binary",
+      "literal": "X'01aB'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01ab"
+      ],
+      "actual": [
+        "binary",
+        "01ab"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/5",
+      "family": "binary",
+      "literal": "X'01aBC'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abc"
+      ],
+      "actual": [
+        "binary",
+        "001abc"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/6",
+      "family": "binary",
+      "literal": "X'01aBCd'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcd"
+      ],
+      "actual": [
+        "binary",
+        "01abcd"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/7",
+      "family": "binary",
+      "literal": "X'01aBCdE'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abcde"
+      ],
+      "actual": [
+        "binary",
+        "001abcde"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/8",
+      "family": "binary",
+      "literal": "X'01aBCdEf'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcdef"
+      ],
+      "actual": [
+        "binary",
+        "01abcdef"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/9",
+      "family": "binary",
+      "literal": "X'01aBCdEf1'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abcdef1"
+      ],
+      "actual": [
+        "binary",
+        "001abcdef1"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/10",
+      "family": "binary",
+      "literal": "X'01aBCdEf12'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcdef12"
+      ],
+      "actual": [
+        "binary",
+        "01abcdef12"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/11",
+      "family": "binary",
+      "literal": "X'01aBCdEf123'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abcdef123"
+      ],
+      "actual": [
+        "binary",
+        "001abcdef123"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/12",
+      "family": "binary",
+      "literal": "X'01aBCdEf1234'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcdef1234"
+      ],
+      "actual": [
+        "binary",
+        "01abcdef1234"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/13",
+      "family": "binary",
+      "literal": "X'01aBCdEf12345'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abcdef12345"
+      ],
+      "actual": [
+        "binary",
+        "001abcdef12345"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/14",
+      "family": "binary",
+      "literal": "X'01aBCdEf123456'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcdef123456"
+      ],
+      "actual": [
+        "binary",
+        "01abcdef123456"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/15",
+      "family": "binary",
+      "literal": "X'01aBCdEf1234567'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "001abcdef1234567"
+      ],
+      "actual": [
+        "binary",
+        "001abcdef1234567"
+      ],
+      "match": true
+    },
+    {
+      "id": "binary/16",
+      "family": "binary",
+      "literal": "X'01aBCdEf12345678'",
+      "sql_type": "binary",
+      "expected": [
+        "binary",
+        "01abcdef12345678"
+      ],
+      "actual": [
+        "binary",
+        "01abcdef12345678"
+      ],
+      "match": true
+    },
+    {
+      "id": "decimal/0",
+      "family": "decimal",
+      "literal": "0.00",
+      "sql_type": "decimal(38,2)",
+      "expected": [
+        "decimal",
+        "0"
+      ],
+      "actual": [
+        "decimal",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "id": "decimal/1",
+      "family": "decimal",
+      "literal": "-0.01",
+      "sql_type": "decimal(38,2)",
+      "expected": [
+        "decimal",
+        "-0.01"
+      ],
+      "actual": [
+        "decimal",
+        "-0.01"
+      ],
+      "match": true
+    },
+    {
+      "id": "decimal/2",
+      "family": "decimal",
+      "literal": "9007199254740993.01",
+      "sql_type": "decimal(38,2)",
+      "expected": [
+        "decimal",
+        "9007199254740993.01"
+      ],
+      "actual": [
+        "decimal",
+        "9007199254740993.01"
+      ],
+      "match": true
+    },
+    {
+      "id": "decimal/3",
+      "family": "decimal",
+      "literal": "99999999999999999999.99",
+      "sql_type": "decimal(38,2)",
+      "expected": [
+        "decimal",
+        "99999999999999999999.99"
+      ],
+      "actual": [
+        "decimal",
+        "99999999999999999999.99"
+      ],
+      "match": true
+    },
+    {
+      "id": "decimal/4",
+      "family": "decimal",
+      "literal": "-123456789012345.67",
+      "sql_type": "decimal(38,2)",
+      "expected": [
+        "decimal",
+        "-123456789012345.67"
+      ],
+      "actual": [
+        "decimal",
+        "-123456789012345.67"
+      ],
+      "match": true
+    },
+    {
+      "id": "string/0",
+      "family": "string",
+      "literal": "''",
+      "sql_type": "string",
+      "expected": [
+        "str",
+        ""
+      ],
+      "actual": [
+        "str",
+        ""
+      ],
+      "match": true
+    },
+    {
+      "id": "string/1",
+      "family": "string",
+      "literal": "'caf\u00e9'",
+      "sql_type": "string",
+      "expected": [
+        "str",
+        "caf\u00e9"
+      ],
+      "actual": [
+        "str",
+        "caf\u00e9"
+      ],
+      "match": true
+    },
+    {
+      "id": "string/2",
+      "family": "string",
+      "literal": "'O\\'Brien'",
+      "sql_type": "string",
+      "expected": [
+        "str",
+        "O'Brien"
+      ],
+      "actual": [
+        "str",
+        "O'Brien"
+      ],
+      "match": true
+    },
+    {
+      "id": "string/3",
+      "family": "string",
+      "literal": "'line\\nbreak'",
+      "sql_type": "string",
+      "expected": [
+        "str",
+        "line\nbreak"
+      ],
+      "actual": [
+        "str",
+        "line\nbreak"
+      ],
+      "match": true
+    },
+    {
+      "id": "string/4",
+      "family": "string",
+      "literal": "'path\\\\name'",
+      "sql_type": "string",
+      "expected": [
+        "str",
+        "path\\name"
+      ],
+      "actual": [
+        "str",
+        "path\\name"
+      ],
+      "match": true
+    },
+    {
+      "id": "boolean/0",
+      "family": "boolean",
+      "literal": "TRUE",
+      "sql_type": "boolean",
+      "expected": [
+        "bool",
+        true
+      ],
+      "actual": [
+        "bool",
+        true
+      ],
+      "match": true
+    },
+    {
+      "id": "boolean/1",
+      "family": "boolean",
+      "literal": "FALSE",
+      "sql_type": "boolean",
+      "expected": [
+        "bool",
+        false
+      ],
+      "actual": [
+        "bool",
+        false
+      ],
+      "match": true
+    },
+    {
+      "id": "boolean/2",
+      "family": "boolean",
+      "literal": "NULL",
+      "sql_type": "boolean",
+      "expected": [
+        "NoneType",
+        null
+      ],
+      "actual": [
+        "NoneType",
+        null
+      ],
+      "match": true
+    }
+  ]
+}

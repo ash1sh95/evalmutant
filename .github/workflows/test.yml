@@ -3,6 +3,34 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: unitycatalog/unitycatalog
+          ref: cd78dda87e108e67d29c1b5cf3f58a733bf8879d
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[contracts]' -r examples/contracts/requirements.txt
+      - name: Reproduce the pinned Spark and Unity Catalog comparison
+        run: |
+          export PYTHONPATH="$PWD/upstream/ai/core/src"
+          evalmutant-contracts --baseline examples/contracts/before.json --out "$RUNNER_TEMP/report.json"
+          diff -u examples/contracts/before.json "$RUNNER_TEMP/report.json"
   test:
     runs-on: ubuntu-latest
     strategy:

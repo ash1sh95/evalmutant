@@ -1,0 +1,5 @@
+# For the pinned UC parser only. Not an installation of the UC server or client SDK stack.
+unitycatalog-client==0.8.0
+pydantic==2.12.5
+cloudpickle==3.1.2
+nest-asyncio==1.6.0

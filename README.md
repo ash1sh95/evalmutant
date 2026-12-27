@@ -2,7 +2,13 @@
 
 **Catch AI answers that are right by accident.** Change the data under a SQL query, or change an agent output to see whether your scorer notices.
 
-[SQL counterexamples](docs/sql.md) · [Agent evaluation study](docs/study.md) · [CI](https://github.com/ash1sh95/evalmutant/actions)
+[Spark tool contracts](docs/contracts.md) · [SQL counterexamples](docs/sql.md) · [Agent evaluation study](docs/study.md) · [CI](https://github.com/ash1sh95/evalmutant/actions)
+
+## What does a tool receive when an agent leaves out an argument?
+
+Spark evaluates `INTERVAL '0 00:00:00.9999999' DAY TO SECOND` as 999,999 microseconds. A [pinned Unity Catalog Python parser](https://github.com/unitycatalog/unitycatalog/blob/cd78dda87e108e67d29c1b5cf3f58a733bf8879d/ai/core/src/unitycatalog/ai/core/utils/function_processing_utils.py#L506-L540) returned SQL text instead. A tool expecting a duration now gets a string.
+
+EvalMutant compared 110 typed defaults against local Spark SQL. It found **27 failures from one precision boundary**, then replayed the same cases against a local patch. All 110 matched. [Reproduce the experiment](docs/contracts.md) or [inspect the failing inputs](examples/contracts/before.json). This tests a parser, not a deployed agent.
 
 ## Two queries agree on revenue. Which one double-counts orders?
 

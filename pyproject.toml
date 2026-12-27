@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalmutant"
-version = "0.2.0"
+version = "0.3.0"
 description = "Mutation tests for the scoring functions behind AI agent evaluations."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,15 +15,17 @@ authors = [{name = "Ashish Arun"}]
 [project.scripts]
 evalmutant = "evalmutant:main"
 evalmutant-sql = "evalmutant_sql.__main__:main"
+evalmutant-contracts = "evalmutant_contracts:main"
 
 [project.optional-dependencies]
+contracts = ["pyspark==4.0.1", "databricks-sdk==0.180.0"]
 duckdb = ["duckdb>=1.2,<2"]
 
 [project.urls]
 Repository = "https://github.com/ash1sh95/evalmutant"
 
 [tool.setuptools]
-py-modules = ["evalmutant"]
+py-modules = ["evalmutant", "evalmutant_contracts"]
 packages = ["evalmutant_sql"]
 
 [tool.setuptools.package-data]
