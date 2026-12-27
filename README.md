@@ -4,6 +4,12 @@
 
 [**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.0.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
 
+## No monetization
+
+EvalMutant is free and open source. I do not earn money from this project. I offer no paid tiers or subscriptions, run no ads, and accept no donations or sponsorships for EvalMutant.
+
+This is my commitment as the maintainer. It does not limit anyone else’s rights under the [MIT License](LICENSE), including commercial use and redistribution.
+
 ![Switch between route-only and exact scorers on a synthetic refund](docs/refund.gif)
 
 ## Quickstart
