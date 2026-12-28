@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.4.0 · One command
+
+- Add `evalmutant check` and `from evalmutant import check`. Give it a metric and known-good answers; it lists the wrong answers the metric accepts. No fixture format to learn.
+- Support DSPy metrics and `dspy.Example` directly, including numeric scores, passing thresholds and GEPA-style five-argument metrics.
+- Run every tool from one command: `evalmutant check`, `parity`, `handoff` and `sql`. With no arguments it runs a demo. Existing commands still work.
+- Install as a Claude Code plugin. The skill now does one job and is much shorter.
+- Handoff checks from 1.3.0rc1 are included and remain experimental.
+
 ## 1.3.0rc1 · Evaluator handoff
 
 - New offline handoff suite with explicit PASS, FAIL and UNAVAILABLE expectations, independent caller observations and repeatability checks.

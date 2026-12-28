@@ -8,12 +8,13 @@ skill = base / "skills/evalmutant"
 out = base / "dist/evalmutant-skill.zip"
 out.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-    for name in ["SKILL.md", "references/contract.md", "scripts/run.py"]:
+    for name in ["SKILL.md", "references/contract.md", "references/advanced.md", "scripts/run.py"]:
         archive.write(skill / name, "evalmutant/" + name)
     for name in [
         "evalmutant.py",
         "emkit/__init__.py",
         "emkit/reports.py",
+        "emkit/metric.py",
         "emkit/parity.py",
         "emkit/reliability.py",
         "emkit/parity.html",

@@ -1,0 +1,16 @@
+{
+  "name": "evalmutant",
+  "description": "Test whether your AI evaluation metric catches wrong answers.",
+  "owner": {
+    "name": "Ashish Arun",
+    "url": "https://github.com/ash1sh95"
+  },
+  "plugins": [
+    {
+      "name": "evalmutant",
+      "description": "Test whether your AI evaluation metric catches wrong answers.",
+      "source": "./",
+      "category": "testing"
+    }
+  ]
+}

@@ -7,7 +7,6 @@ import copy
 import hashlib
 import importlib
 import json
-import re
 import sys
 from collections.abc import Callable
 from decimal import Decimal, localcontext
@@ -15,11 +14,13 @@ from pathlib import Path
 from typing import Any
 
 from emkit import STRUCTURED, __version__, decode, exact, refund, route, structured, validate
+from emkit.metric import NUMBER, check
+
+__all__ = ["audit", "check", "mutations", "regressions"]
 
 Record = dict[str, Any]
 Scorer = Callable[[Record, Record], bool]
 OPS = ("number", "drop_tool", "repeat_tool", "swap_tools", "extra_tool", "drop_field") + STRUCTURED
-NUMBER = re.compile(r"(?<![\w.,+-])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d)")
 
 
 def _amount(text: str) -> str:
@@ -185,8 +186,24 @@ def regressions(previous: Record, current: Record) -> list[Record]:
     ]
 
 
+COMMANDS = {
+    "check": "emkit.metric",
+    "handoff": "emkit.reliability",
+    "parity": "emkit.parity",
+    "sql": "evalmutant_sql.__main__",
+}
+
+
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv:
+        argv = ["check"]
+    if argv[0] in COMMANDS:
+        return importlib.import_module(COMMANDS[argv[0]]).main(argv[1:])
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Start here: evalmutant check. Also: evalmutant parity | handoff | sql, each with --help.",
+    )
     parser.add_argument("cases", help="JSON fixture path, 'refund' or 'demo'")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument(

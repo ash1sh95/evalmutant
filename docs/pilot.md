@@ -1,4 +1,4 @@
-# EvalMutant 1.3.0rc1 | Enterprise pilot
+# EvalMutant 1.4.0 | Enterprise pilot
 
 **Decision:** trial it as an offline check for a deterministic JSON contract. Do not give this candidate sole control over production releases. The tool does not independently validate business labels, monitor live models, provide hosted access controls or certify compliance.
 
@@ -6,7 +6,7 @@
 
 From the extracted bundle, use Python 3.10+ in a fresh virtual environment. The installation and built-in checks require no network, hosted service, application data or model credentials.
 
-    python -m pip install --no-index evalmutant-1.3.0rc1-py3-none-any.whl
+    python -m pip install --no-index evalmutant-1.4.0-py3-none-any.whl
     evalmutant refund --scorer exact --max-survivors 0 --ci
     evalmutant-parity demo --ci
 

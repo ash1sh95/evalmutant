@@ -5,7 +5,7 @@ import math
 from copy import deepcopy
 from importlib.resources import files
 
-__version__ = "1.3.0rc1"
+__version__ = "1.4.0"
 
 STRUCTURED = ("change_arg", "drop_arg", "change_field", "drop_citation", "change_citation")
 
