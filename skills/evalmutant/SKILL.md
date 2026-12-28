@@ -7,6 +7,12 @@ compatibility: Python 3.10 or later. Use the release archive with its bundled ru
 
 # Audit the evaluator
 
+For a caller handoff audit, use the bundled runner:
+
+    python -I /absolute/path/to/scripts/run.py handoff demo
+
+The broken demo intentionally exits 1. Add --reference for a passing control. Use handoff check FILE only on approved evidence, not raw application traces. Report missing or invalid evidence (exit 2) separately from failed checks (exit 1). A passing demo is not an application audit.
+
 For a deterministic JSON grader migration, use the 1.1 runner:
 
     python -I /absolute/path/to/scripts/run.py parity demo

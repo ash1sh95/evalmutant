@@ -49,6 +49,10 @@ jobs:
         run: |
           python -m pip install .
           cd "$RUNNER_TEMP"
+          evalmutant-handoff demo --reference
+          result=0
+          evalmutant-handoff demo || result=$?
+          test "$result" = 1
           evalmutant demo --json > baseline.json
           evalmutant demo --baseline baseline.json
           evalmutant refund --scorer exact --max-survivors 0 --ci

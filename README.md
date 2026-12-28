@@ -1,10 +1,19 @@
 [![EvalMutant: mutation testing for AI evaluations. A violet ASCII cube with a single displaced orange block.](docs/brand/evalmutant.png)](https://ash1sh95.github.io/evalmutant/)
 
-**Pilot build · 1.2.0rc1.** See the [enterprise pilot guide](docs/pilot.md) for counts-only CI, deployment boundaries and acceptance criteria. Use the included wheel or install this source tree. The public 1.1 release below does not include `--ci`.
-
 **Would your tests catch a wrong answer?** EvalMutant changes one detail in a known-good AI response and checks whether your scorer notices. The built-in demos need no API key, model call or live tool execution.
 
 [**Try the interactive demo**](https://ash1sh95.github.io/evalmutant/) · [Download the Agent Skill](https://github.com/ash1sh95/evalmutant/releases/download/v1.1.0/evalmutant-skill.zip) · [Integration guide](docs/guide.md) · [Releases](https://github.com/ash1sh95/evalmutant/releases)
+
+## What if your evaluator is unavailable but the application still approves?
+
+**1.3 release candidate.** Exercise a synthetic document review workflow with 36 scenarios, twice each. The intentionally broken caller releases 31 unavailable cases and discards the output from three valid approvals. The evaluator itself is unchanged between demos.
+
+```sh
+python -m emkit.reliability demo --detail  # intentionally exits 1
+python -m emkit.reliability demo --reference  # exits 0
+```
+
+Run from this checkout or install the candidate wheel. The stable 1.1 wheel does not include this command. [Connect a real caller](docs/handoff.md) · [Private CI guide](docs/pilot.md)
 
 ## Will a new grader still reject a wrong ticket ID?
 

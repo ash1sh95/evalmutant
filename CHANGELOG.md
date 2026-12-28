@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.3.0rc1 · Evaluator handoff
+
+- New offline handoff suite with explicit PASS, FAIL and UNAVAILABLE expectations, independent caller observations and repeatability checks.
+- Reject incomplete, mismatched or duplicate evidence. Only built-in IDs, counts and reason codes are reportable.
+- Run from the Python API, packaged CLI or bundled skill. Includes the 1.2 pilot changes.
+
 ## 1.2.0rc1 · Enterprise pilot
 
 - The mutation CLI and trend reader now reject duplicate input keys and non-finite numbers rather than silently accepting ambiguous control files. Duplicate keys inside generated response strings remain valid test subjects.
