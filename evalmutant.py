@@ -7,19 +7,20 @@ import copy
 import hashlib
 import importlib
 import json
-import re
 import sys
 from collections.abc import Callable
 from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Any
 
-from emkit import STRUCTURED, exact, refund, route, structured, validate
+from emkit import STRUCTURED, __version__, decode, exact, refund, route, structured, validate
+from emkit.metric import NUMBER, check
+
+__all__ = ["audit", "check", "mutations", "regressions"]
 
 Record = dict[str, Any]
 Scorer = Callable[[Record, Record], bool]
 OPS = ("number", "drop_tool", "repeat_tool", "swap_tools", "extra_tool", "drop_field") + STRUCTURED
-NUMBER = re.compile(r"(?<![\w.,+-])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d)")
 
 
 def _amount(text: str) -> str:
@@ -185,10 +186,31 @@ def regressions(previous: Record, current: Record) -> list[Record]:
     ]
 
 
+COMMANDS = {
+    "check": "emkit.metric",
+    "handoff": "emkit.reliability",
+    "parity": "emkit.parity",
+    "sql": "evalmutant_sql.__main__",
+}
+
+
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv:
+        argv = ["check"]
+    if argv[0] in COMMANDS:
+        return importlib.import_module(COMMANDS[argv[0]]).main(argv[1:])
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Start here: evalmutant check. Also: evalmutant parity | handoff | sql, each with --help.",
+    )
     parser.add_argument("cases", help="JSON fixture path, 'refund' or 'demo'")
-    parser.add_argument("--version", action="version", version="%(prog)s 1.1.0")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--ci",
+        action="store_true",
+        help="aggregate-only JSON; requires --baseline or --max-survivors",
+    )
     parser.add_argument("--html", type=Path, help="write an offline interactive report")
     parser.add_argument("--markdown", type=Path, help="write a Markdown summary")
     parser.add_argument("--report", type=Path, help="save JSON separately from console output")
@@ -202,6 +224,15 @@ def main(argv=None) -> int:
     )
     args = parser.parse_args(argv)
     try:
+        if args.ci:
+            if args.scorer not in (None, "route", "exact"):
+                parser.error(
+                    "--ci accepts only built-in scorers; use parity grade files for external scorers"
+                )
+            if args.max_survivors is None and not args.baseline:
+                parser.error("--ci requires --baseline or --max-survivors")
+            if args.show or args.html or args.markdown or args.report or args.compare:
+                parser.error("--ci cannot be combined with detailed reports or --compare")
         if args.max_survivors is not None and args.max_survivors < 0:
             raise ValueError("max-survivors must be nonnegative")
         if args.cases == "demo":
@@ -222,7 +253,7 @@ def main(argv=None) -> int:
             else:
                 if not args.scorer:
                     raise ValueError("--scorer is required for custom fixtures")
-                cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+                cases = decode(Path(args.cases).read_text(encoding="utf-8"))
             score = resolve(args.scorer or "route")
         report = audit(cases, score, include_outputs=args.show)
         canonical = json.dumps(cases, sort_keys=True, allow_nan=False).encode()
@@ -231,14 +262,46 @@ def main(argv=None) -> int:
             other = audit(cases, resolve(args.compare))
             report["comparison"] = dict(other, scorer=args.compare)
         if args.baseline:
-            previous = json.loads(args.baseline.read_text(encoding="utf-8"))
+            previous = decode(args.baseline.read_text(encoding="utf-8"))
             report["regressions"] = regressions(previous, report)
         from emkit.reports import write_reports
 
         write_reports(report, args)
-    except (ValueError, ImportError, AttributeError, OSError, TypeError) as exc:
-        print(f"evalmutant: {exc}", file=sys.stderr)
+    except (
+        ValueError,
+        ImportError,
+        AttributeError,
+        OSError,
+        TypeError,
+        RecursionError,
+        OverflowError,
+    ) as exc:
+        print(
+            "evalmutant: invalid run; inspect privately without --ci"
+            if args.ci
+            else f"evalmutant: {exc}",
+            file=sys.stderr,
+        )
         return 2
+    over_budget = args.max_survivors is not None and report["survived"] > args.max_survivors
+    blocked = over_budget or bool(report.get("regressions"))
+    if args.ci:
+        print(
+            json.dumps(
+                {
+                    "schema": "evalmutant.ci/1",
+                    "engine": __version__,
+                    "kind": "mutation",
+                    "status": "BLOCK" if blocked else "CLEAR",
+                    "cases": report["cases"],
+                    "caught": report["caught"],
+                    "survived": report["survived"],
+                    "budget": args.max_survivors,
+                    "regressions": len(report["regressions"]) if args.baseline else None,
+                }
+            )
+        )
+        return int(blocked)
     if args.json:
         print(json.dumps(report, indent=2))
     else:
@@ -256,8 +319,7 @@ def main(argv=None) -> int:
             print(
                 f"Comparison ({args.compare}): {other['caught']} caught | {other['survived']} survived"
             )
-    over_budget = args.max_survivors is not None and report["survived"] > args.max_survivors
-    return int(over_budget or bool(report.get("regressions")))
+    return int(blocked)
 
 
 def resolve(spec):

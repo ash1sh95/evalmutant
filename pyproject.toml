@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evalmutant"
-version = "1.1.0"
-description = "Mutation tests for the scoring functions behind AI agent evaluations."
+version = "1.4.0"
+description = "Test your AI evaluation metric: break known-good answers and see if it notices."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -14,6 +14,7 @@ dependencies = []
 authors = [{name = "Ashish Arun"}]
 
 [project.scripts]
+evalmutant-handoff = "emkit.reliability:main"
 evalmutant-parity = "emkit.parity:main"
 evalmutant-trends = "emkit.trends:main"
 evalmutant-mcp = "emkit.server:main"

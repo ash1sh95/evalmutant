@@ -49,8 +49,17 @@ jobs:
         run: |
           python -m pip install .
           cd "$RUNNER_TEMP"
+          evalmutant-handoff demo --reference
+          result=0
+          evalmutant-handoff demo || result=$?
+          test "$result" = 1
           evalmutant demo --json > baseline.json
           evalmutant demo --baseline baseline.json
+          evalmutant refund --scorer exact --max-survivors 0 --ci
+          evalmutant-parity compare --right strict --ci
+          result=0
+          evalmutant-parity demo --ci || result=$?
+          test "$result" = 1
   sql:
     runs-on: ubuntu-latest
     steps:
@@ -86,3 +95,16 @@ jobs:
           path: kit
           persist-credentials: false
       - run: PYTHONPATH=.:kit/src:kit python examples/kit_study.py --updated | diff -u docs/kit-updated.json -
+  dspy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install . dspy==3.5.1
+      - run: python -m unittest tests.test_metric -v
+      - name: Reproduce the published DSPy table
+        run: python examples/dspy_metrics.py 2>/dev/null | grep '^|' | diff -u docs/dspy-results.md -

@@ -7,6 +7,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from statistics import median
 
+from emkit import decode
+
 
 def economics(rows):
     """Compare matched workload IDs. Passes are externally reviewed, never mutation counts."""
@@ -69,7 +71,7 @@ def main():
     cli.add_argument("files", nargs="+", type=Path)
     args = cli.parse_args()
     try:
-        values = [json.loads(path.read_text(encoding="utf8")) for path in args.files]
+        values = [decode(path.read_text(encoding="utf8")) for path in args.files]
         if args.mode == "cost" and len(values) != 1:
             raise ValueError("provide one observations file")
         print(
